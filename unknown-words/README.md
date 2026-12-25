@@ -11,211 +11,212 @@ We will extract all unknown words from this corpus, along with their respective 
 	| awk -f ../tools/word-spacer.awk \
 	| awk '{ for (i=1; i<=NF; i++) word[tolower($i)]++; } END { for (i in word) print i, word[i]; }' \
 	| awk -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk -v DICT=/usr/share/dict/brazilian -v INVERT=1 \
+	| awk -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk -v DICT=/usr/share/dict/portuguese -v INVERT=1 \
 	| awk '{ print $2, $1 }' | sort -h \
 	| awk '$2 ~ /^[[:alpha:]]+$/ && length($2) > 1' \
 	> unknown-words.txt
 
-Note that we filter out words that exist in Brazilian dictionary.
+Note that we filter out words that exist in Brazilian and Portuguese dictionary.
 
 Listing the 200 most frequent words:
 
+	157 will
+	158 democracy
+	158 friedrich
+	158 north
+	159 center
+	159 mello
+	160 have
+	160 tamerlão
+	160 why
+	162 economy
+	162 nathan
+	163 michel
+	163 origins
+	163 stephen
+	164 coalizão
+	164 st
+	166 african
+	166 otto
+	167 development
+	167 nec
+	167 street
+	168 apud
+	169 he
+	169 mill
+	171 moabe
+	171 penguin
+	171 saddam
+	172 alexis
+	172 ezequias
+	172 gage
+	172 institute
+	172 public
+	172 quam
+	174 set
+	175 elizabeth
+	176 east
+	177 who
+	179 fl
+	179 und
+	180 not
+	182 daomé
+	182 di
+	182 house
+	183 its
+	183 power
+	184 ss
+	185 isaque
+	186 leone
+	187 historical
+	188 states
+	189 our
+	190 anderson
+	190 macmillan
+	190 revolution
+	190 uidá
+	191 muhammad
+	192 alfred
+	192 bandarra
+	192 ben
+	192 manassés
+	193 art
+	194 castello
+	195 cia
+	195 his
+	195 quod
+	196 ancient
+	196 cortés
+	196 london
+	197 out
+	197 they
+	197 united
+	197 what
+	198 obama
+	199 cum
+	199 or
+	202 growth
+	202 their
+	203 ron
+	207 report
+	210 boemundo
+	211 nature
+	211 siècle
+	212 dans
+	213 europe
+	214 century
+	214 kip
+	215 jr
+	215 sur
+	215 verger
+	216 trump
+	217 bálcãs
+	217 die
+	218 mt
+	218 pinker
 	218 rai
 	219 tsar
-	220 contenção
-	222 mesopotâmia
 	223 political
-	224 edward
 	224 you
 	225 west
 	227 politics
-	228 marx
-	228 mary
 	230 agoué
 	230 culture
 	236 jó
 	237 research
 	238 conrad
 	239 international
-	240 eua
-	241 marquês
 	242 alexander
-	243 sequência
 	244 early
 	245 sêneca
 	246 great
 	247 caribe
-	247 eclesial
 	249 empire
 	249 qui
-	249 rousseau
 	251 arthur
-	252 sérvia
 	253 africa
 	253 kaiser
-	255 assembleias
 	255 dahomey
-	256 sócrates
 	256 ut
-	257 viii
 	259 jews
 	260 comnena
-	260 veem
-	261 córtex
 	262 lc
 	263 first
-	264 gb
-	265 incapaz
 	265 jewish
 	266 amsterdam
-	267 boston
-	267 mao
 	271 studies
 	272 it
-	272 jefferson
-	273 darwin
-	278 freud
-	280 josué
 	280 xxi
 	283 madri
 	283 rothschild
-	285 pessoalmente
 	287 herzl
 	287 state
 	288 slave
 	289 churchill
-	290 martin
 	291 ibn
-	291 van
-	293 coreia
 	298 chatgpt
-	299 cap
 	299 córtices
 	301 books
-	303 roosevelt
 	303 that
-	307 nietzsche
-	308 smith
 	309 histoire
-	312 familiares
 	317 peter
 	318 trade
 	321 with
 	323 by
-	324 homo
-	325 espiritualidade
 	327 feb
-	327 society
 	331 henry
-	340 san
-	340 vii
 	345 human
-	346 mercadores
 	348 france
 	348 how
-	351 ad
 	354 america
 	354 modern
 	360 national
 	364 stálin
-	366 harvard
 	370 review
-	371 modernos
-	375 cristandade
-	375 familiar
-	377 joseph
-	383 faraó
 	387 sapiens
-	387 xv
 	389 montaigne
-	399 amplamente
-	399 ti
-	400 cinquenta
 	405 arão
 	429 law
 	431 science
-	431 xiii
 	432 habsburgo
-	433 kant
 	438 life
 	442 nº
-	452 europeias
-	455 en
-	458 filipe
-	475 paul
 	479 saul
-	486 xiv
 	493 princeton
-	500 ondas
 	504 non
-	506 richard
-	510 enfim
-	515 hitler
 	528 an
-	530 is
 	531 economic
-	545 inteiramente
 	558 jacó
-	577 particularmente
-	578 charles
-	583 beaumont
 	588 est
 	588 self
 	595 trad
-	596 claramente
-	604 frequentemente
 	631 les
 	639 american
-	640 william
-	640 xvii
-	670 james
-	683 moderno
-	686 europeia
 	687 from
-	715 thomas
-	719 robert
-	725 iv
-	732 xx
 	738 vol
-	740 von
 	740 war
 	749 du
-	755 assembleia
 	767 orgs
-	803 xvi
 	826 journal
 	886 des
-	886 frequência
-	923 oxford
 	924 pentecostalismo
 	939 oc
 	983 al
 	986 on
-	988 iii
 	996 world
-	999 ibidem
-	1008 xviii
 	1012 ibid
 	1015 org
-	1094 judá
 	1096 history
 	1157 le
 	1160 new
-	1169 cambridge
-	1277 vontade
 	1299 ed
-	1522 ideias
-	1535 xix
 	1575 cf
 	1662 at
-	1714 to
-	1761 mãos
 	2134 cit
 	2401 university
 	2428 op
-	2562 ideia
 	2663 press
 	2749 tocqueville
 	3066 et
-	5327 pp
 	6497 and
 	6669 in
