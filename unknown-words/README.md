@@ -1,0 +1,222 @@
+Unknown Words
+=============================
+
+The corpus is a collection of 64 ebooks.
+
+The adjective "unknown" is used here for words that do not exist in a specific dictionary.
+
+We will extract all unknown words from this corpus, along with their respective frequencies.
+
+	cat PRIVATE/book-collection/*.txt \
+	| awk -f ../tools/word-spacer.awk \
+	| awk '{ for (i=1; i<=NF; i++) word[tolower($i)]++; } END { for (i in word) print i, word[i]; }' \
+	| awk -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk -v DICT=/usr/share/dict/brazilian -v INVERT=1 \
+	| awk '{ print $2, $1 }' | sort -h \
+	| awk '$2 ~ /^[[:alpha:]]+$/' \
+	> unknown-words.txt
+
+Note that we filter out words that exist in Brazilian dictionary.
+
+Listing the 100 most frequent words:
+
+	241 marquês
+	242 alexander
+	243 sequência
+	244 early
+	245 sêneca
+	246 great
+	247 caribe
+	247 eclesial
+	249 empire
+	249 qui
+	249 rousseau
+	251 arthur
+	252 sérvia
+	253 africa
+	253 kaiser
+	255 assembleias
+	255 dahomey
+	256 sócrates
+	256 ut
+	257 viii
+	259 jews
+	260 comnena
+	260 veem
+	261 córtex
+	262 lc
+	263 first
+	264 gb
+	265 incapaz
+	265 jewish
+	266 amsterdam
+	267 boston
+	267 mao
+	271 studies
+	272 it
+	272 jefferson
+	273 darwin
+	278 freud
+	280 josué
+	280 xxi
+	283 madri
+	283 rothschild
+	285 pessoalmente
+	287 herzl
+	287 state
+	288 slave
+	289 churchill
+	290 martin
+	291 ibn
+	291 van
+	293 coreia
+	298 chatgpt
+	299 cap
+	299 córtices
+	301 books
+	303 roosevelt
+	303 that
+	307 nietzsche
+	308 smith
+	309 histoire
+	312 familiares
+	317 peter
+	318 trade
+	321 with
+	323 by
+	324 homo
+	325 espiritualidade
+	327 feb
+	327 society
+	331 henry
+	340 san
+	340 vii
+	345 human
+	346 mercadores
+	348 france
+	348 how
+	351 ad
+	354 america
+	354 modern
+	360 national
+	364 stálin
+	366 harvard
+	370 review
+	371 modernos
+	375 cristandade
+	375 familiar
+	377 joseph
+	383 faraó
+	384 y
+	387 sapiens
+	387 xv
+	389 montaigne
+	399 amplamente
+	399 ti
+	400 cinquenta
+	400 k
+	405 arão
+	429 law
+	431 science
+	431 xiii
+	432 habsburgo
+	433 kant
+	438 life
+	442 nº
+	452 europeias
+	455 en
+	458 filipe
+	475 paul
+	479 saul
+	486 xiv
+	493 princeton
+	500 ondas
+	504 non
+	506 richard
+	510 enfim
+	515 hitler
+	521 x
+	528 an
+	530 is
+	531 economic
+	545 inteiramente
+	558 jacó
+	577 particularmente
+	578 charles
+	583 beaumont
+	588 est
+	588 self
+	595 trad
+	596 claramentexvii
+	604 frequentemente
+	631 les
+	639 american
+	640 william
+	640 xvii
+	670 james
+	683 moderno
+	686 europeia
+	687 from
+	715 thomas
+	719 robert
+	725 iv
+	732 w
+	732 xx
+	738 vol
+	740 von
+	740 war
+	749 du
+	755 assembleia
+	765 l
+	767 orgs
+	780 g
+	781 f
+	782 ó
+	803 xvi
+	807 t
+	826 journal
+	844 h
+	886 des
+	886 frequência
+	898 b
+	923 oxford
+	924 pentecostalismo
+	939 oc
+	983 al
+	986 on
+	988 iii
+	996 world
+	999 ibidem
+	1008 xviii
+	1012 ibid
+	1015 org
+	1094 judá
+	1096 history
+	1150 r
+	1157 le
+	1160 new
+	1169 cambridge
+	1249 c
+	1277 vontade
+	1299 ed
+	1522 ideias
+	1535 xix
+	1575 cf
+	1662 at
+	1697 m
+	1714 to
+	1761 mãos
+	1901 j
+	2134 cit
+	2353 i
+	2401 university
+	2428 op
+	2562 ideia
+	2663 press
+	2749 tocqueville
+	3066 et
+	3233 v
+	5327 pp
+	6497 and
+	6669 in
+	12928 p
+
