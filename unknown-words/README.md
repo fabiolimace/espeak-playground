@@ -12,13 +12,31 @@ We will extract all unknown words from this corpus, along with their respective 
 	| awk '{ for (i=1; i<=NF; i++) word[tolower($i)]++; } END { for (i in word) print i, word[i]; }' \
 	| awk -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk -v DICT=/usr/share/dict/brazilian -v INVERT=1 \
 	| awk '{ print $2, $1 }' | sort -h \
-	| awk '$2 ~ /^[[:alpha:]]+$/' \
+	| awk '$2 ~ /^[[:alpha:]]+$/ && length($2) > 1' \
 	> unknown-words.txt
 
 Note that we filter out words that exist in Brazilian dictionary.
 
-Listing the 100 most frequent words:
+Listing the 200 most frequent words:
 
+	218 rai
+	219 tsar
+	220 contenção
+	222 mesopotâmia
+	223 political
+	224 edward
+	224 you
+	225 west
+	227 politics
+	228 marx
+	228 mary
+	230 agoué
+	230 culture
+	236 jó
+	237 research
+	238 conrad
+	239 international
+	240 eua
 	241 marquês
 	242 alexander
 	243 sequência
@@ -106,14 +124,12 @@ Listing the 100 most frequent words:
 	375 familiar
 	377 joseph
 	383 faraó
-	384 y
 	387 sapiens
 	387 xv
 	389 montaigne
 	399 amplamente
 	399 ti
 	400 cinquenta
-	400 k
 	405 arão
 	429 law
 	431 science
@@ -134,7 +150,6 @@ Listing the 100 most frequent words:
 	506 richard
 	510 enfim
 	515 hitler
-	521 x
 	528 an
 	530 is
 	531 economic
@@ -146,7 +161,7 @@ Listing the 100 most frequent words:
 	588 est
 	588 self
 	595 trad
-	596 claramentexvii
+	596 claramente
 	604 frequentemente
 	631 les
 	639 american
@@ -159,25 +174,17 @@ Listing the 100 most frequent words:
 	715 thomas
 	719 robert
 	725 iv
-	732 w
 	732 xx
 	738 vol
 	740 von
 	740 war
 	749 du
 	755 assembleia
-	765 l
 	767 orgs
-	780 g
-	781 f
-	782 ó
 	803 xvi
-	807 t
 	826 journal
-	844 h
 	886 des
 	886 frequência
-	898 b
 	923 oxford
 	924 pentecostalismo
 	939 oc
@@ -191,32 +198,24 @@ Listing the 100 most frequent words:
 	1015 org
 	1094 judá
 	1096 history
-	1150 r
 	1157 le
 	1160 new
 	1169 cambridge
-	1249 c
 	1277 vontade
 	1299 ed
 	1522 ideias
 	1535 xix
 	1575 cf
 	1662 at
-	1697 m
 	1714 to
 	1761 mãos
-	1901 j
 	2134 cit
-	2353 i
 	2401 university
 	2428 op
 	2562 ideia
 	2663 press
 	2749 tocqueville
 	3066 et
-	3233 v
 	5327 pp
 	6497 and
 	6669 in
-	12928 p
-
