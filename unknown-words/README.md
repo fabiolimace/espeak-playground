@@ -18,205 +18,26 @@ We will extract all unknown words from this corpus, along with their respective 
 
 Note that we filter out words that exist in Brazilian and Portuguese dictionary.
 
-Listing the 200 most frequent words:
+Listing the words that does not exist in `dictsource/pt_list`:
 
-	157 will
-	158 democracy
-	158 friedrich
-	158 north
-	159 center
-	159 mello
-	160 have
-	160 tamerlão
-	160 why
-	162 economy
-	162 nathan
-	163 michel
-	163 origins
-	163 stephen
-	164 coalizão
-	164 st
-	166 african
-	166 otto
-	167 development
-	167 nec
-	167 street
-	168 apud
-	169 he
-	169 mill
-	171 moabe
-	171 penguin
-	171 saddam
-	172 alexis
-	172 ezequias
-	172 gage
-	172 institute
-	172 public
-	172 quam
-	174 set
-	175 elizabeth
-	176 east
-	177 who
-	179 fl
-	179 und
-	180 not
-	182 daomé
-	182 di
-	182 house
-	183 its
-	183 power
-	184 ss
-	185 isaque
-	186 leone
-	187 historical
-	188 states
-	189 our
-	190 anderson
-	190 macmillan
-	190 revolution
-	190 uidá
-	191 muhammad
-	192 alfred
-	192 bandarra
-	192 ben
-	192 manassés
-	193 art
-	194 castello
-	195 cia
-	195 his
-	195 quod
-	196 ancient
-	196 cortés
-	196 london
-	197 out
-	197 they
-	197 united
-	197 what
-	198 obama
-	199 cum
-	199 or
-	202 growth
-	202 their
-	203 ron
-	207 report
-	210 boemundo
-	211 nature
-	211 siècle
-	212 dans
-	213 europe
-	214 century
-	214 kip
-	215 jr
-	215 sur
-	215 verger
-	216 trump
-	217 bálcãs
-	217 die
-	218 mt
-	218 pinker
-	218 rai
-	219 tsar
-	223 political
-	224 you
-	225 west
-	227 politics
-	230 agoué
-	230 culture
-	236 jó
-	237 research
-	238 conrad
-	239 international
-	242 alexander
-	244 early
-	245 sêneca
-	246 great
-	247 caribe
-	249 empire
-	249 qui
-	251 arthur
-	253 africa
-	253 kaiser
-	255 dahomey
-	256 ut
-	259 jews
-	260 comnena
-	262 lc
-	263 first
-	265 jewish
-	266 amsterdam
-	271 studies
-	272 it
-	280 xxi
-	283 madri
-	283 rothschild
-	287 herzl
-	287 state
-	288 slave
-	289 churchill
-	291 ibn
-	298 chatgpt
-	299 córtices
-	301 books
-	303 that
-	309 histoire
-	317 peter
-	318 trade
-	321 with
-	323 by
-	327 feb
-	331 henry
-	345 human
-	348 france
-	348 how
-	354 america
-	354 modern
-	360 national
-	364 stálin
-	370 review
-	387 sapiens
-	389 montaigne
-	405 arão
-	429 law
-	431 science
-	432 habsburgo
-	438 life
-	442 nº
-	479 saul
-	493 princeton
-	504 non
-	528 an
-	531 economic
-	558 jacó
-	588 est
-	588 self
-	595 trad
-	631 les
-	639 american
-	687 from
-	738 vol
-	740 war
-	749 du
-	767 orgs
-	826 journal
-	886 des
-	924 pentecostalismo
-	939 oc
-	983 al
-	986 on
-	996 world
-	1012 ibid
-	1015 org
-	1096 history
-	1157 le
-	1160 new
-	1299 ed
-	1575 cf
-	1662 at
-	2134 cit
-	2401 university
-	2428 op
-	2663 press
-	2749 tocqueville
-	3066 et
-	6497 and
-	6669 in
+	awk '$1 > 100' unknown-words.txt | awk -v LIST=$HOME/git/espeak-br/dictsource/pt_list \
+	'BEGIN { while (getline < LIST) { if($1 ~ /\?/) $1=$2; if ($1 ~ /[[:punct:]]/) continue; dict[tolower($1)]=1; } } !($2 in dict) { print }'
+
+Listing the French words that does not exist in `dictsource/pt_list`:
+
+	awk '$1 > 100' unknown-words.txt | awk -v LIST=$HOME/git/espeak-br/dictsource/pt_list \
+	'BEGIN { while (getline < LIST) { if($1 ~ /\?/) $1=$2; if ($1 ~ /[[:punct:]]/) continue; dict[tolower($1)]=1; } } !($2 in dict) { print }' \
+	| awk '{ print $2, $1 }' \
+	| awk -v DICT=/usr/share/dict/french -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk \
+	| awk '{ print $2, $1 }
+
+Listing the words that does not exist in `dictsource/pt_list` that are French and English at the same time:
+
+	awk '$1 > 100' unknown-words.txt | awk -v LIST=$HOME/git/espeak-br/dictsource/pt_list \
+	'BEGIN { while (getline < LIST) { if($1 ~ /\?/) $1=$2; if ($1 ~ /[[:punct:]]/) continue; dict[tolower($1)]=1; } } !($2 in dict) { print }' \
+	| awk '{ print $2, $1 }' \
+	| awk -v DICT=/usr/share/dict/french -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk \
+	| awk -v DICT=/usr/share/dict/american-english -f ../tools/list-lines-whose-first-word-exist-in-a-dict.awk \
+	| awk '{ print $2, $1 }
+
+
